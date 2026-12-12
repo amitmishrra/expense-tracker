@@ -1,4 +1,8 @@
-# Getting Started with Create React App
+# ₹ExpenCy
+
+A simple expense tracker built with React, Redux Toolkit and Chart.js. Track spending, view history, and keep tabs on money you've borrowed or lent.
+
+## Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
