@@ -12,7 +12,8 @@ const Account = () => {
 
     let navigate = useNavigate()
     const logout = () => {
-        localStorage.clear();
+        // only remove the profile, keep transaction history
+        localStorage.removeItem("userData");
         navigate("/");
         window.location.reload();
     }
@@ -23,7 +24,8 @@ const Account = () => {
                 <div className=" text-white flex flex-col justify-around  items-center right-0 md:w-[50vw] md:h-[90vh] h-[90vh]  ">
                     <div className="accInfo md:text-2xl text-xl flex flex-col justify-around items-center md:mt-11 mt-[30px] rounded-[20px] p-3 md:h-[86%] h-[85%] md:w-[30vw] w-[85%]  ">
                         <img className=" rounded-[50%]  md:w-[180px] w-[150px] md:h-[180px] h-[150px] md:mt-8 mt-[5vh] bg-white" src={usersData[0].avatar} alt="" />
-                        <p>{usersData[0].name} </p>
+                        <p>Hi, {usersData[0].name.split(" ")[1]}!</p>
+                        <p dangerouslySetInnerHTML={{ __html: usersData[0].name }}></p>
                         <p>{usersData[0].mail}</p>
                         <p>{usersData[0].number}</p>
                         <p>{usersData[0].UPI}</p>
@@ -40,6 +42,7 @@ const Account = () => {
                     src={`https://upiqr.in/api/qr?name=${usersData[0].name.split(" ")}&vpa=${usersData[0].UPI}`} alt="" />
                     <p id="upi" className="upi text-white text-2xl " value="Example123@upi">{usersData[0].UPI}</p>
 
+                    <button className='reset bg-blue-500 px-4 py-2 text-white' onClick={() => navigator.clipboard.writeText(usersData[0].UPI)}>Copy UPI</button>
                     {/* <Buttons /> */}
                 </div>
             </div>

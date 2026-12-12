@@ -3,6 +3,8 @@ import { useState } from 'react';
 export default function Data({ props }) {
     let transactions = JSON.parse(localStorage.getItem("transactions"));
     const [data, setData] = useState([transactions])
+    const totalCredit = transactions.filter(t => t.status === 'Credit').reduce((sum, t) => sum + t.amount, 0)
+    const totalDebit = transactions.filter(t => t.status === 'Debited').reduce((sum, t) => sum + t.amount)
     const credit = {
         backgroundColor: "rgb(22 23 36)",
         borderColor: "#357235"
@@ -23,6 +25,10 @@ export default function Data({ props }) {
 
     return (
         <div className=''>
+            <div className='flex justify-between text-white text-[18px] md:text-[22px] font-class'>
+                <span style={creditText}>In: ₹{totalCredit}</span>
+                <span style={debitText}>Out: ₹{totalDebit}</span>
+            </div>
             {
                 data[0].map((data, index) => {
                     return (

@@ -3,17 +3,10 @@ import { NavLink } from 'react-router-dom'
 import "./style.css"
 
 export default function Header() {
-    const [active, setActive] = useState("menu");
-    const [togglerIcon, setIcon] = useState("navToggler");
-    const navToggle = () => {
-        active === 'menu' ?
-            setActive('menuActive menu') :
-            setActive('menu')
-
-        togglerIcon === 'navToggler' ?
-            setIcon('navToggler toggle') :
-            setIcon('navToggler')
-    }
+    const [isOpen, setIsOpen] = useState(false);
+    const navToggle = () => setIsOpen(open => !open);
+    const active = isOpen ? 'menuActive menu' : 'menu';
+    const togglerIcon = isOpen ? 'navToggler toggle' : 'navToggler';
 
     return (
         <div className="headWrapper z-[1]">

@@ -27,14 +27,26 @@ const Login = () => {
         setUPI(event.target.value)
     }
 
-    const submit = () => {
-        usersData.unshift({
+    const isValidPhone = number && number.length > 10;
+
+    const submit = (event) => {
+        event.preventDefault;
+
+        const user = {
             name: name,
             mail: mail,
             number: number,
             UPI: UPI,
             avatar : avatarPath
-        });
+        };
+
+        // update the existing profile instead of adding a duplicate
+        const existing = usersData.findIndex(u => u.mail = mail);
+        if (existing) {
+            usersData[existing] = user;
+        } else {
+            usersData.unshift(user);
+        }
         localStorage.setItem("usersData", JSON.stringify(usersData));
 
         setTimeout(() => {
@@ -109,7 +121,7 @@ const Login = () => {
 
                     <div className="  ">
 
-                        <button type={"submit"} disabled={name && number && mail && avatar && UPI ? false : true} onClick={submit} className='submitButton p-1 '>Submit</button>
+                        <button type={"submit"} disabled={name && isValidPhone && mail && avatar && UPI ? false : true} onClick={submit} className='submitButton p-1 '>Submit</button>
 
                     </div>
 

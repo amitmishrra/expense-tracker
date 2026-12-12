@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Chart as chartjs, Title, Tooltip, LineElement, Legend, CategoryScale, LinearScale, PointElement, Filler } from 'chart.js';
 import { Line } from 'react-chartjs-2'
 chartjs.register(
@@ -28,6 +28,12 @@ const Graph = () => {
             }
         ]
     })
+
+    // keep chart in sync with latest saved data
+    useEffect(() => {
+        const latest = JSON.parse(localStorage.getItem("chartData")) || chartData;
+        setData({ ...data, labels: latest.time, datasets: [{ ...data.datasets[0], data: latest.amount }] });
+    }, [data]);
 
     return (
         <>
