@@ -14,8 +14,8 @@ const Home = () => {
     const [currentBalance, setCurrentBalance] = useState(parseInt(localStorage.getItem('currentBalance')) || 0)
 
     const handleChange = (event) => {
-        setInput(parseInt(event.target.value))
-        setInputBalance(parseInt(event.target.value));
+        setInput(event.target.value)
+        setInputBalance(event.target.value.trim());
     }
 
     const credit = () => {
@@ -33,6 +33,10 @@ const Home = () => {
     }
 
     const debit = () => {
+        // prevent overdraft
+        if (inputBalance >= currentBalance) {
+            return;
+        }
         setCurrentBalance(currentBalance - inputBalance);
         setInput('')
         var date = new Date();
@@ -47,7 +51,11 @@ const Home = () => {
     }
 
     const reset = () => {
-        setCurrentBalance(0);
+        if (window.confirm("Reset balance and clear all transactions?")) {
+            localStorage.removeItem("transactions");
+            localStorage.removeItem("chartData");
+            setCurrentBalance(0);
+        }
     }
 
     useEffect(() => {
